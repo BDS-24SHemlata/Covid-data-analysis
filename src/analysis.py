@@ -12,7 +12,8 @@ def load_data():
 def clean_data(df):
     df = df.copy()
     df['Date'] = pd.to_datetime(df['Date'])
-    df.fillna(0, inplace=True)
+    numeric_cols = ['Confirmed', 'Deaths', 'Recovered', 'Active']
+    df[numeric_cols] = df[numeric_cols].fillna(0)
     print(f"✅ Data cleaned!")
     return df
 
